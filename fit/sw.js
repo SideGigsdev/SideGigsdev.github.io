@@ -1,6 +1,6 @@
 /* Offline support: the page is encrypted, so caching it reveals nothing.
    The page itself is network-first (so updates arrive), everything else cache-first. */
-const V='daily-84272bbd0e';
+const V='daily-942a8fe221';
 const FILES=['./','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('daily-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
